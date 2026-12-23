@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>❤️ Gratulerer med dagen ❤️</title>
+
+  <!-- VIKTIG: peker nå til styles-mappa -->
+  <link rel="stylesheet" href="styles/style1.css" />
+</head>
+<body>
+
+  <audio autoplay loop id="bg-music">
+    <source src="audio/song.mp4" type="audio/mpeg">
+  </audio>
+
+  <button id="play-music" class="play-music-btn">► Spill musikk</button>
+  
+
+  <div class="page">
+    <h1 class="title">🎉 Gratulerer med dagen 🎉</h1>
+
+    <div class="left">
+      <figure class="img-wrap">
+        <img src="images/oss.jpg" alt="minne 1">
+        <figcaption class="img-caption">Oss?</figcaption>
+      </figure>
+      <img src="images/julelys.png" alt="minne 2">
+    </div>
+
+    <img src="images/hjørne.png" alt="hjørnebilde" class="corner-image">
+
+    <img src="images/meme.png" alt="hjørnebilde venstre" class="corner-image-top-left">
+
+
+    <div class="center">
+      <div class="balloons">Gratulerer så mye med 20-årsdagen verdens beste Marte!  
+        Kos deg masse, spis litt kake og lykke til på sjakkturnering!<br><br>
+        Hilsen Jens &lt;3 </div>
+      <img src="images/kake.webp" alt="kake" class="cake">
+    </div>
+
+  <script>
+    (function() {
+      const audio = document.getElementById('bg-music');
+      const btn = document.getElementById('play-music');
+
+      // Forsøk å spille (autoplay kan avvises)
+      audio.play().then(() => {
+        // suksess: sørg for at knapp er skjult
+        if (btn) btn.style.display = 'none';
+      }).catch((err) => {
+        // autoplay feilet: vis knapp
+        if (btn) btn.style.display = 'block';
+        console.warn('Autoplay feilet:', err);
+      });
+
+      // klikk på knapp starter avspilling
+      if (btn) {
+        btn.addEventListener('click', () => {
+          audio.play().then(() => {
+            btn.style.display = 'none';
+          }).catch((err) => {
+            console.warn('Kunne ikke starte avspilling ved klikk:', err);
+          });
+        });
+      }
+    })();
+  </script>
+
+    <div class="right">
+      <img src="images/kultbilde.png" alt="minne 3">
+      <img src="images/kant.jpeg" alt="minne 4">
+    </div>
+
+    <h2 class="footer-text">Savner deg masse! Håper du får en fin dag:)) </h2>
+  </div>
+
+</body>
+</html>
