@@ -1,1 +1,92 @@
-<!doctypehtml><html lang=no><head><meta charset=utf-8><meta content="width=device-width,initial-scale=1"name=viewport><title>Martebursdag</title><style>body,html{margin:0;height:100%;background:#000;overflow:hidden}body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font:14px/1.4 system-ui,-apple-system,sans-serif;color:#8a8a8a}canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;outline:0;background:#000}#status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#ccc;pointer-events:none}#hint{text-align:center;padding:0 16px}#hint kbd{color:#ccc;font:inherit}</style></head><body><canvas height=480 id=canvas oncontextmenu=event.preventDefault() tabindex=-1 width=720></canvas><div id=hint><kbd>Piltaster</kbd> gå  ·  <kbd>Mellomrom</kbd> velg  ·  <kbd>Shift</kbd> tilbake / løp  ·  <kbd>Esc</kbd> meny</div><div id=status>Laster …</div><script>const canvas=document.getElementById("canvas"),hint=document.getElementById("hint"),status=document.getElementById("status"),size=document.head.appendChild(document.createElement("style"));function fit(){const t=window.innerHeight-(hint.offsetHeight+24),n=Math.min(window.innerWidth/240,t/160),e=n>=2?Math.floor(n):Math.max(n,.5);size.textContent="#canvas { width: "+240*e+"px !important; height: "+160*e+"px !important; }"}window.addEventListener("resize",fit),fit();var Module={canvas:canvas,setStatus:function(t){const n=t.match(/\((\d+(\.\d+)?)\/(\d+)\)/);status.textContent=n?"Laster … "+Math.round(100*n[1]/n[3])+" %":t?"Laster …":"",t||(status.style.display="none",fit(),canvas.focus())},onAbort:function(){status.style.display="flex",status.textContent="Noe gikk galt. Prøv å laste siden på nytt."}};window.addEventListener("click",function(){canvas.focus()})</script><script async src=index.js></script></body></html>
+<!doctype html>
+<!--claude: welcome page-->
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Martebursdag</title>
+  <style>
+    :root { --bg: #fbf8f3; --text: #2b2b2b; --muted: #8a8378; --accent: #c0504d; --line: #e4ddd2; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--text); }
+    body { font: 18px/1.6 Georgia, "Times New Roman", serif; display: flex; justify-content: center; padding: 16px; }
+    main { width: 100%; max-width: 560px; min-height: 100vh; display: flex; flex-direction: column; justify-content: center; }
+    section { display: none; text-align: center; }
+    section.active { display: block; animation: fade 0.4s ease; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    h1 { font-weight: normal; font-size: 2.2rem; margin: 0 0 1.5rem; }
+    .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    button { font: inherit; padding: 0.55rem 1.6rem; border-radius: 999px; border: 1px solid var(--text);
+             background: transparent; color: var(--text); cursor: pointer; transition: background 0.15s, color 0.15s; }
+    button:hover, button:focus-visible { background: var(--text); color: var(--bg); outline: none; }
+    button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    button.primary:hover, button.primary:focus-visible { background: #a8403d; border-color: #a8403d; }
+    form { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    input { font: inherit; padding: 0.5rem 1rem; border: 1px solid var(--line); border-radius: 999px; background: #fff;
+            color: var(--text); width: min(100%, 260px); text-align: center; }
+    input:focus { outline: none; border-color: var(--text); }
+    .error { color: var(--accent); min-height: 1.6em; margin: 0.8rem 0 0; font-size: 0.95rem; }
+    .shake { animation: shake 0.35s; }
+    @keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+    #letter { text-align: left; }
+    #letter p { margin: 0 0 1.1em; }
+    #letter .buttons { margin-top: 2rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="ask" class="active">
+      <h1>Er du Marte?</h1>
+      <div class="buttons">
+        <button id="yes">Ja</button>
+        <button id="no">Nei</button>
+      </div>
+    </section>
+
+    <section id="password">
+      <h1>Skriv passordet</h1>
+      <form id="password-form" autocomplete="off">
+        <input id="password-input" type="password" aria-label="Passord">
+        <button type="submit">OK</button>
+      </form>
+      <p class="error" id="error" aria-live="polite"></p>
+    </section>
+
+    <section id="letter">
+      <!-- the text goes here, one <p> per paragraph -->
+      <p>[Teksten kommer her.]</p>
+      <div class="buttons">
+        <button class="primary" id="start">start eventyret:)</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    function show(id) {
+      document.querySelectorAll('section').forEach(function (s) { s.classList.toggle('active', s.id === id); });
+    }
+    function startGame() { window.location.href = 'spill/'; }
+
+    document.getElementById('yes').addEventListener('click', function () {
+      show('password');
+      document.getElementById('password-input').focus();
+    });
+    document.getElementById('no').addEventListener('click', startGame);
+    document.getElementById('start').addEventListener('click', startGame);
+
+    document.getElementById('password-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const input = document.getElementById('password-input');
+      const error = document.getElementById('error');
+      if (input.value.trim().toLowerCase() === 'marteerkul') {
+        show('letter');
+        window.scrollTo(0, 0);
+      } else {
+        error.textContent = 'Feil passord, prøv igjen.';
+        input.classList.remove('shake'); void input.offsetWidth; input.classList.add('shake');
+        input.select();
+      }
+    });
+  </script>
+</body>
+</html>
+<!--claude: welcome page done-->
